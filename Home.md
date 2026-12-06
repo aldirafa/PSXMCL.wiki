@@ -1,19 +1,27 @@
-Welcome to the **PSXMCL** Wiki! PSXMCL is a lightweight, high-performance .NET library designed for reading, editing, and writing PlayStation (PSX) memory card files. It features a specialized save-data parsing layer specifically built for *Final Fantasy Tactics* (FFT) save slots.
+![PSXMCL](https://raw.githubusercontent.com/aldirafa/PSXMCL/main/assets/readme/hero.svg)
 
-#### Core Capabilities
+**PSXMCL** is a .NET library that reads, edits and writes PlayStation memory card images, and understands the Final Fantasy Tactics save stored on them. It works from F#, C# and Visual Basic .NET.
 
-1. **Low-Level Memory Card I/O (`MemoryCard`)**:
-   - Parse and write `.mcd` (and similar raw) PlayStation memory card images (128 KB).
-   - Read and reconstruct directory entries, track and register broken sectors, and manage block chain allocations.
-   - Extract title frames (with Shift-JIS title decoding) and animated icon frames along with their 16-color CLUT palettes.
+## Where to start
 
-2. **FFT Save-Data Layer (`FinalFantasyTactics`)**:
-   - Extract and repack character rosters (up to 20 units per save file).
-   - Access player inventory and fur-shop stocks, which are represented as 256-byte item-ID lookup arrays.
-   - Access and mutate global save properties such as the main character's level, job, save date, world-map position, and play time.
+| I want to... | Go to |
+| --- | --- |
+| Install the package and read my first save | [Getting Started](Getting-Started) |
+| Copy a recipe for a common edit | [Cookbook](Cookbook) |
+| Understand how a memory card is laid out | [Memory Card Format](Memory-Card-Format) |
+| Know which byte of the FFT save is what | [FFT Save Format](FFT-Save-Format) |
+| Fix something that behaves oddly | [FAQ](FAQ) |
+| Build, test or release the library | [Contributing and Releases](Contributing-and-Releases) |
 
-3. **Safe Editing Helpers (`FinalFantasyTacticsEnums`)**:
-   - Leverage F#-friendly enums and flags to modify characters securely (e.g., setting equipment slots, reaction/support/movement abilities, palette indices, and gender/party status flags).
+## The four modules
 
-4. **Display Presentation Formatting (`FinalFantasyTacticsStrings`)**:
-   - Turn raw IDs and bytes into display-ready strings (such as full character names, job/monster names, zodiac sign representations, and formatted unit summaries) perfect for UI development.
+| Module | Job |
+| --- | --- |
+| `MemoryCard` | 128 KB card images: directory, title and icon frames, file data. |
+| `FinalFantasyTactics` | The FFT save block as typed records, plus `With...` edit helpers. |
+| `FinalFantasyTacticsEnums` | Typed palettes, gender flags, equipment and ability slots. |
+| `FinalFantasyTacticsStrings` | Names, display text and FFT's own text encoding. |
+
+The step-by-step scenarios are in [USAGE.md](https://github.com/aldirafa/PSXMCL/blob/main/USAGE.md). This wiki holds the reference material and recipes.
+
+> The wiki is generated from the `wiki/` folder in the repository. Edit it there with a pull request. Changes made in the GitHub wiki editor are overwritten on the next sync.
